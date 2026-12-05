@@ -50,7 +50,7 @@ function buildSlip(pageIdx, slotIdx) {
     `<div class="pin-row"><span class="lbl">PIN CODE</span><span class="val" id="pin_${key}" contenteditable="true">&nbsp;</span></div>` +
     `<div class="contact-row"><span class="lbl">CONTACT NO;-</span><span class="val" id="contact_${key}" contenteditable="true">&nbsp;</span></div>` +
     '<div class="from-block">FROM:- ZELIO E MOBILITY LTD HISAR HARYANA' +
-      '<div class="line2">DAKASH BATTERY REPLACEMENT. &nbsp;9254071380</div>' +
+      '<div class="line2">DAKSH BATTERY REPLACEMENT. &nbsp;9254071380</div>' +
       '<div class="line2">PARMOD OTH. REPLACEMENT. &nbsp;&nbsp;&nbsp;&nbsp;9254993053</div>' +
     '</div>';
   return div;
