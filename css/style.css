@@ -144,11 +144,12 @@ body {
   flex-wrap: wrap;
   gap: 14px;
   margin-bottom: 16px;
-  background: #fff;
-  padding: 14px 18px;
-  border-radius: 10px;
+  background: linear-gradient(135deg, #ffffff 0%, #f6f9fc 100%);
+  padding: 16px 20px;
+  border-radius: 12px;
   border: 1px solid var(--line);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border-left: 4px solid var(--accent);
+  box-shadow: 0 2px 8px rgba(10, 77, 140, 0.06);
 }
 
 .brand-title h1 {
@@ -203,9 +204,16 @@ body {
 .stat-card {
   background: #fff;
   border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
   border-radius: 10px;
-  padding: 12px 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  padding: 14px 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(10, 77, 140, 0.08);
 }
 
 .stat-card .s-lbl {
@@ -612,11 +620,19 @@ button.secondary:hover { background: #f4f6f8; }
 }
 
 @media (max-width: 760px) {
+  #dashboardScreen { padding: 12px 10px 32px; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .btnrow { gap: 8px; padding: 10px 12px; }
   .slip-grid { grid-template-columns: 1fr; }
   .slip { border-right: none; }
   .letter-sheet { width: 100%; }
   .letter-body { padding: 20px 24px 120px; }
+}
+
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .tabs { width: 100%; }
+  .tab-btn { flex: 1; text-align: center; padding: 8px 10px; font-size: 12.5px; }
 }
 
 @media print {
@@ -629,7 +645,7 @@ button.secondary:hover { background: #f4f6f8; }
     box-shadow: none;
     border: none;
     margin: 0;
-    padding: 0;
+    padding: 6mm 0 0 0;
     page-break-after: always;
     break-after: page;
   }
@@ -646,5 +662,5 @@ button.secondary:hover { background: #f4f6f8; }
   .from-block { margin-top: 10px; }
   .editable, .pin-row .val, .contact-row .val { background: transparent !important; }
   .letter-sheet { border: none; box-shadow: none; width: auto; min-height: auto; }
-  @page { size: A4 portrait; margin: 14mm 10mm 14mm 10mm; }
+  @page { size: A4 portrait; margin: 20mm 10mm 18mm 10mm; }
 }
