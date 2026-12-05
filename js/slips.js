@@ -37,7 +37,8 @@ function buildSlip(pageIdx, slotIdx) {
   div.className = 'slip';
   div.innerHTML =
     '<div class="name-picker">' +
-      `<input type="text" id="nameInput_${key}" list="partyList" placeholder="Page ${pageIdx} • Slot ${slotIdx}: type party name..." autocomplete="off" oninput="tryFill('${key}')" onchange="tryFill('${key}')">` +
+      `<input type="text" id="nameInput_${key}" placeholder="Page ${pageIdx} • Slot ${slotIdx}: type party name..." autocomplete="off" oninput="onSlipInput('${key}')" onkeydown="onSlipKeydown(event, '${key}')">` +
+      `<div class="suggestion-list" id="suggest_${key}"></div>` +
       `<div class="status" id="status_${key}"></div>` +
     '</div>' +
     '<div class="to">TO,</div>' +
@@ -183,6 +184,91 @@ function tryFill(key) {
     status.className = 'status warn';
   }
 }
+
+function onSlipInput(key) {
+  tryFill(key);
+  const input = document.getElementById(`nameInput_${key}`);
+  const listEl = document.getElementById(`suggest_${key}`);
+  if (!input || !listEl) return;
+
+  const q = input.value.trim().toLowerCase();
+  if (!q) {
+    listEl.classList.remove('open');
+    listEl.innerHTML = '';
+    return;
+  }
+
+  const matches = (window.DEALERS || []).filter(d =>
+    d.firmName.toLowerCase().includes(q) ||
+    (d.printName && d.printName.toLowerCase().includes(q))
+  ).slice(0, 30);
+
+  if (matches.length === 0) {
+    listEl.innerHTML = '<div class="suggestion-item">Koi match nahi mila</div>';
+    listEl._matches = [];
+    listEl._activeIdx = -1;
+    listEl.classList.add('open');
+    return;
+  }
+
+  listEl.innerHTML = matches.map((d, i) => `
+    <div class="suggestion-item" data-index="${i}" onmousedown="selectSlipDealer('${key}', ${i})">
+      <div class="s-name">${escapeHtml(d.printName || d.firmName)}</div>
+      <div class="s-meta">${d.printName && d.printName !== d.firmName ? escapeHtml(d.firmName) + ' • ' : ''}${escapeHtml(d.station || '')}${d.state ? ', ' + escapeHtml(d.state) : ''}</div>
+    </div>
+  `).join('');
+  listEl._matches = matches;
+  listEl._activeIdx = -1;
+  listEl.classList.add('open');
+}
+
+function selectSlipDealer(key, idx) {
+  const input = document.getElementById(`nameInput_${key}`);
+  const listEl = document.getElementById(`suggest_${key}`);
+  if (!input || !listEl || !listEl._matches || !listEl._matches[idx]) return;
+
+  const d = listEl._matches[idx];
+  input.value = d.printName || d.firmName;
+  listEl.classList.remove('open');
+  tryFill(key);
+}
+
+function onSlipKeydown(e, key) {
+  const listEl = document.getElementById(`suggest_${key}`);
+  if (!listEl || !listEl.classList.contains('open')) return;
+  const items = listEl.querySelectorAll('.suggestion-item');
+  if (!items.length || !listEl._matches || !listEl._matches.length) return;
+
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    listEl._activeIdx = Math.min((listEl._activeIdx ?? -1) + 1, items.length - 1);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    listEl._activeIdx = Math.max((listEl._activeIdx ?? 0) - 1, 0);
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    const idx = listEl._activeIdx >= 0 ? listEl._activeIdx : 0;
+    selectSlipDealer(key, idx);
+    return;
+  } else if (e.key === 'Escape') {
+    listEl.classList.remove('open');
+    return;
+  } else {
+    return;
+  }
+
+  items.forEach((it, i) => it.classList.toggle('active', i === listEl._activeIdx));
+  if (items[listEl._activeIdx]) items[listEl._activeIdx].scrollIntoView({ block: 'nearest' });
+}
+
+document.addEventListener('click', (e) => {
+  document.querySelectorAll('.name-picker').forEach(picker => {
+    if (!picker.contains(e.target)) {
+      const listEl = picker.querySelector('.suggestion-list');
+      if (listEl) listEl.classList.remove('open');
+    }
+  });
+});
 
 function clearAll() {
   for (let p = 1; p <= pageCount; p++) {
