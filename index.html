@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zelio E-Mobility — Print Format &amp; Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="dashboardScreen">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand-title">
+        <h1>Zelio E-Mobility — Print Format Dashboard</h1>
+        <div class="sub" id="apiStatus">Zelio E Mobility Ltd, Hisar, Haryana — Loading dealers...</div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="s-lbl">Total Dealers</div>
+        <div class="s-val" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="s-lbl">Active Dealers</div>
+        <div class="s-val" id="statActive">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="s-lbl">States Covered</div>
+        <div class="s-val" id="statStates">0</div>
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="slipsTab">Address Slips</button>
+        <button class="tab-btn" data-tab="letterTab">Replacement Letter (Letterhead)</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: ADDRESS SLIPS -->
+    <div id="slipsTab" class="tab-panel active">
+      <div class="btnrow">
+        <div class="count-control">
+          <label for="slipCount">Slips per page:</label>
+          <select id="slipCount" onchange="updateSlipCount()">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6" selected>6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+          </select>
+        </div>
+        <button class="primary-btn green" onclick="addNewPage()">+ Add New Page</button>
+        <button class="primary-btn" id="printSlipsBtn" onclick="window.print()">Print (1 Page • 6/page)</button>
+        <button class="secondary" onclick="clearAll()">Clear All</button>
+      </div>
+
+      <div id="pagesContainer"></div>
+    </div>
+
+    <!-- TAB 2: LETTERHEAD REPLACEMENT LETTER -->
+    <div id="letterTab" class="tab-panel">
+      <div class="panel" id="letterPanel">
+        <div class="search-row">
+          <div class="field" id="partySuggestions">
+            <label for="partyInput">Dealer / Party Name</label>
+            <input type="text" id="partyInput" placeholder="Party ka naam type karein... e.g. Kusum" autocomplete="off">
+            <div class="suggestion-list" id="suggestionList"></div>
+          </div>
+          <div class="field" style="max-width:190px;">
+            <label for="dateInput">Letter Date</label>
+            <input type="date" id="dateInput">
+          </div>
+          <div class="field" style="max-width:250px;">
+            <label for="scooterInput">Scooter Model / Reg. No.</label>
+            <input type="text" id="scooterInput" placeholder="e.g. Zelio Gracy - HR16AB1234">
+          </div>
+        </div>
+
+        <div id="partyDetails" class="details-grid" style="display:none;"></div>
+
+        <div class="btnrow" style="margin-top:14px; margin-bottom:0; padding:0; border:none; box-shadow:none;">
+          <button class="primary-btn green" id="generateBtn">Generate Letter</button>
+          <button class="secondary" id="printLetterBtn" style="display:none;" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+        <div class="status-msg" id="statusMsg"></div>
+      </div>
+
+      <div id="letterWrap">
+        <div id="placeholder">Party select karke "Generate Letter" dabayein — letter yahan preview hoga.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<datalist id="partyList"></datalist>
+
+<script src="data/dealers.js"></script>
+<script src="js/api.js"></script>
+<script src="js/slips.js"></script>
+<script src="js/letterhead.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
